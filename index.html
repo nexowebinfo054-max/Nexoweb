@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexoWeb - Diseño y Desarrollo Web</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #121212; margin:0; padding:0;}
+.neon-green { color: #39FF14; }
+.bg-neon-green { background-color: #39FF14; }
+.border-neon-green { border-color: #39FF14; }
+.shadow-neon { box-shadow: 0 0 5px #39FF14, 0 0 10px #39FF14, 0 0 15px #39FF14; }
+.nav-link { transition: color 0.3s ease, text-shadow 0.3s ease; }
+.nav-link:hover, .nav-link.active { color: #39FF14; text-shadow: 0 0 8px #39FF14; }
+.plan-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.plan-card:hover { transform: translateY(-5px); box-shadow: 0 0 10px rgba(57, 255, 20, 0.5), 0 0 20px rgba(57, 255, 20, 0.3); }
+.page-section { display: none; }
+.page-section.active { display: block; }
+#notification { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: #39FF14; color: black; padding: 10px 20px; border-radius: 8px; z-index:1000; opacity:0; visibility:hidden; transition: opacity 0.5s, visibility 0.5s; }
+#notification.show { opacity:1; visibility:visible; }
+</style>
+</head>
+<body class="text-white">
+
+<!-- Header -->
+<header class="bg-black/80 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-800">
+  <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+    <a href="#" class="flex items-center space-x-2" onclick="showSection('inicio')">
+      <img src="logo.jpg" alt="Logo NexoWeb" class="h-10 w-auto" onerror="this.style.display='none'">
+    </a>
+    <div class="hidden md:flex items-center space-x-6">
+      <a href="#" class="nav-link active" onclick="showSection('inicio', this)">Inicio</a>
+      <a href="#" class="nav-link" onclick="showSection('planes', this)">Planes</a>
+      <a href="#" class="nav-link" onclick="showSection('contacto', this)">Contacto</a>
+    </div>
+    <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-2">
+    <a href="#" class="nav-link" onclick="showSection('inicio', this)">Inicio</a>
+    <a href="#" class="nav-link" onclick="showSection('planes', this)">Planes</a>
+    <a href="#" class="nav-link" onclick="showSection('contacto', this)">Contacto</a>
+  </div>
+</header>
+
+<main class="container mx-auto px-4 py-12">
+
+<!-- Sección Inicio -->
+<section id="inicio" class="page-section active text-center">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">Hola, somos <span class="neon-green">NexoWeb</span></h1>
+    <p class="text-lg sm:text-xl md:text-xl text-gray-300 mb-8">Diseñamos, desarrollamos y lanzamos la página web que tu negocio necesita para brillar en internet.</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <button onclick="showSection('planes')" class="bg-neon-green text-black font-bold py-3 px-8 rounded-lg hover:bg-white transition duration-300 w-full sm:w-auto">Ver Planes</button>
+      <button onclick="showSection('contacto')" class="bg-gray-800 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-700 transition duration-300 w-full sm:w-auto">Contáctanos</button>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Planes Optimizada -->
+<section id="planes" class="page-section">
+  <div class="text-center mb-8 px-2">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold">Nuestros Planes</h2>
+    <p class="text-gray-400 mt-1 sm:mt-2 text-sm sm:text-base">Elige el plan perfecto para empezar a crecer.</p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <!-- Plan Básico -->
+    <div class="plan-card bg-gray-900 p-4 sm:p-6 rounded-xl border border-gray-800 flex flex-col">
+      <h3 class="text-xl sm:text-2xl font-bold neon-green">Básico</h3>
+      <p class="text-3xl sm:text-4xl font-bold my-2 sm:my-4">8€</p>
+      <ul class="space-y-1 sm:space-y-2 text-gray-300 flex-grow text-sm sm:text-base">
+        <li><span class="text-neon-green mr-1">✓</span>Página única</li>
+        <li><span class="text-neon-green mr-1">✓</span>Diseño responsive</li>
+        <li><span class="text-neon-green mr-1">✓</span>1 color principal</li>
+        <li><span class="text-neon-green mr-1">✓</span>Sin plataforma de pago</li>
+      </ul>
+      <a href="https://www.paypal.com/paypalme/tuUsuario" class="mt-4 w-full text-center bg-neon-green text-black font-bold py-2 sm:py-3 px-4 rounded-lg hover:bg-white transition duration-300 text-sm sm:text-base">Comprar ahora</a>
+    </div>
+    <!-- Plan Intermedio -->
+    <div class="plan-card bg-gray-900 p-4 sm:p-6 rounded-xl border-2 border-neon-green relative flex flex-col">
+      <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-neon-green text-black text-xs px-2 py-1 rounded-full font-bold">MÁS POPULAR</span>
+      <h3 class="text-xl sm:text-2xl font-bold neon-green">Intermedio</h3>
+      <p class="text-3xl sm:text-4xl font-bold my-2 sm:my-4">15€</p>
+      <ul class="space-y-1 sm:space-y-2 text-gray-300 flex-grow text-sm sm:text-base">
+        <li><span class="text-neon-green mr-1">✓</span>Hasta 3 secciones</li>
+        <li><span class="text-neon-green mr-1">✓</span>Diseño responsive avanzado</li>
+        <li><span class="text-neon-green mr-1">✓</span>Hasta 3 colores</li>
+        <li><span class="text-neon-green mr-1">✓</span>Formulario de contacto</li>
+        <li><span class="text-neon-green mr-1">✓</span>Sin plataforma de pago</li>
+      </ul>
+      <a href="https://www.paypal.com/paypalme/tuUsuario" class="mt-4 w-full text-center bg-neon-green text-black font-bold py-2 sm:py-3 px-4 rounded-lg hover:bg-white transition duration-300 text-sm sm:text-base">Comprar ahora</a>
+    </div>
+    <!-- Plan Avanzado -->
+    <div class="plan-card bg-gray-900 p-4 sm:p-6 rounded-xl border border-gray-800 flex flex-col">
+      <h3 class="text-xl sm:text-2xl font-bold neon-green">Avanzado</h3>
+      <p class="text-3xl sm:text-4xl font-bold my-2 sm:my-4">20€</p>
+      <ul class="space-y-1 sm:space-y-2 text-gray-300 flex-grow text-sm sm:text-base">
+        <li><span class="text-neon-green mr-1">✓</span>Hasta 7 secciones</li>
+        <li><span class="text-neon-green mr-1">✓</span>Diseño responsive premium</li>
+        <li><span class="text-neon-green mr-1">✓</span>Paleta de colores completa</li>
+        <li><span class="text-neon-green mr-1">✓</span>Integración con PayPal</li>
+        <li><span class="text-neon-green mr-1">✓</span>Enlaces a Email</li>
+        <li><span class="text-neon-green mr-1">✓</span>Información de tu empresa</li>
+      </ul>
+      <a href="https://www.paypal.com/paypalme/tuUsuario" class="mt-4 w-full text-center bg-neon-green text-black font-bold py-2 sm:py-3 px-4 rounded-lg hover:bg-white transition duration-300 text-sm sm:text-base">Comprar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Contacto -->
+<section id="contacto" class="page-section">
+  <div class="text-center max-w-2xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">Hablemos</h2>
+    <p class="text-gray-400 mb-8">¿Tienes una idea o alguna duda? Contáctanos directamente:</p>
+
+    <a href="mailto:nexowebinfo054@mail.com?subject=Contacto%20desde%20NexoWeb&body=Hola,%20quiero%20información%20sobre%20sus%20servicios."
+       class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-500 transition duration-300 flex items-center justify-center gap-2 w-full sm:w-auto mb-4">
+       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16">
+         <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757zm3.436-.586L16 11.803V4.697l-5.803 3.546z"/>
+       </svg>
+       Enviar correo
+    </a>
+
+    <button onclick="shareWebsite()" class="bg-gray-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-600 transition duration-300 w-full sm:w-auto flex items-center justify-center gap-2">
+       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-share-fill" viewBox="0 0 16 16">
+         <path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.499 2.499 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5z"/>
+       </svg>
+       Compartir Web
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-800 mt-12">
+  <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+    <p>&copy; 2024 NexoWeb. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<div id="notification"></div>
+
+<script>
+const sections = document.querySelectorAll('.page-section');
+const navLinks = document.querySelectorAll('.nav-link');
+const mobileMenuButton = document.getElementById('mobile-menu-button');
+const mobileMenu = document.getElementById('mobile-menu');
+
+function showSection(sectionId, link=null) {
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    navLinks.forEach(l => l.classList.remove('active'));
+    if(link) link.classList.add('active');
+    mobileMenu.classList.add('hidden');
+}
+
+mobileMenuButton.addEventListener('click', ()=>{ mobileMenu.classList.toggle('hidden'); });
+
+function showNotification(message){
+    const n = document.getElementById('notification');
+    n.textContent=message;
+    n.classList.add('show');
+    setTimeout(()=>{ n.classList.remove('show'); },3000);
+}
+
+function shareWebsite(){
+    const shareData = { title: document.title, text:'Echa un vistazo a esta web de diseño: NexoWeb!', url: window.location.href };
+    if(navigator.share && navigator.canShare(shareData)){ navigator.share(shareData).catch(()=>{}); }
+    else { copyToClipboard(window.location.href); }
+}
+
+function copyToClipboard(text){
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(()=>showNotification('¡Enlace copiado al portapapeles!')).catch(()=>legacyCopy(text)); }
+    else legacyCopy(text);
+}
+
+function legacyCopy(text){
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.width='2em'; ta.style.height='2em'; ta.style.padding='0'; ta.style.border='none'; ta.style.outline='none'; ta.style.boxShadow='none'; ta.style.background='transparent';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); showNotification('¡Enlace copiado al portapapeles!'); }catch{ showNotification('No se pudo copiar el enlace.'); }
+    document.body.removeChild(ta);
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{ showSection('inicio'); });
+</script>
+
+</body>
+</html>
